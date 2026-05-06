@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🔱 FIRST MINUTE SNIPER v5.0 | PUMP.FUN</title>
+<style>
+  :root {
+    --bg-primary: #0a0e27;
+    --bg-secondary: #111640;
+    --bg-card: #1a1f4e;
+    --accent: #ff3366;
+    --accent-glow: #ff336680;
+    --green: #00ff88;
+    --red: #ff3366;
+    --blue: #4488ff;
+    --gold: #ffaa00;
+    --purple: #aa44ff;
+    --text: #e0e0ff;
+    --text-dim: #8899bb;
+    --border: #2a2f5e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg-primary);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    min-height: 100vh;
+    background-image: 
+      radial-gradient(ellipse at 20% 50%, rgba(255,51,102,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 50%, rgba(68,136,255,0.08) 0%, transparent 50%);
+    padding: 20px;
+  }
+
+  .container { max-width: 1400px; margin: 0 auto; }
+
+  .header {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 0 30px var(--accent-glow);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    animation: scan 2s linear infinite;
+  }
+
+  @keyframes scan {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+  }
+
+  .header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .title-section h1 {
+    font-size: 28px;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--accent), #ff6644);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 4px;
+  }
+
+  .subtitle { color: var(--text-dim); font-size: 14px; letter-spacing: 1px; }
+
+  .status-pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--bg-card);
+    padding: 8px 16px;
+    border-radius: 24px;
+    border: 1px solid var(--border);
+  }
+
+  .status-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--red);
+    animation: pulse 2s infinite;
+  }
+
+  .status-dot.connected { background: var(--green); box-shadow: 0 0 12px var(--green); }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  .main-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+
+  @media (max-width: 768px) { .main-grid { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+  }
+
+  .card-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    justify-content: space-between;
+  }
+
+  .form-group { margin-bottom: 14px; }
+
+  label {
+    display: block;
+    color: var(--text-dim);
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+
+  input, select {
+    width: 100%;
+    padding: 10px 14px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    font-size: 14px;
+    font-family: inherit;
+    transition: all 0.3s ease;
+  }
+
+  input:focus, select:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 15px rgba(255,51,102,0.2);
+  }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+  .btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    font-family: inherit;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: white;
+    box-shadow: 0 4px 15px var(--accent-glow);
+  }
+
+  .btn-primary:hover { background: #ff4477; transform: translateY(-2px); }
+  .btn-danger { background: transparent; color: var(--red); border: 1px solid var(--red); }
+  .btn-danger:hover { background: rgba(255,51,102,0.1); }
+  .btn-secondary { background: var(--bg-card); color: var(--text); border: 1px solid var(--border); }
+  .btn-success { background: var(--green); color: #000; font-weight: 800; }
+  .btn-success:hover { background: #00cc66; }
+
+  .btn-group { display: flex; gap: 8px; margin-top: 16px; }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  @media (max-width: 768px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+
+  .stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+  }
+
+  .stat-value { font-size: 22px; font-weight: 800; margin: 4px 0; }
+  .stat-label { font-size: 10px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; }
+
+  .green { color: var(--green); }
+  .red { color: var(--red); }
+  .gold { color: var(--gold); }
+  .purple { color: var(--purple); }
+
+  .token-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 8px;
+    max-height: 500px;
+    overflow-y: auto;
+  }
+
+  .token-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 11px;
+  }
+
+  .token-card.active { border-color: var(--accent); background: rgba(255,51,102,0.1); }
+  .token-card.cooldown { border-color: var(--gold); opacity: 0.6; }
+  .token-card.blocked { border-color: var(--red); opacity: 0.4; }
+
+  .token-symbol { font-weight: 700; font-size: 13px; margin-bottom: 4px; }
+  .token-age { font-size: 10px; }
+
+  .positions-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+
+  .positions-table th {
+    text-align: left;
+    color: var(--text-dim);
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 10px 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .positions-table td {
+    padding: 10px 8px;
+    border-bottom: 1px solid rgba(42,47,94,0.3);
+  }
+
+  .log-container {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    height: 300px;
+    overflow-y: auto;
+    font-family: 'Courier New', monospace;
+    font-size: 10px;
+    line-height: 1.6;
+  }
+
+  .log-snipe { color: var(--accent); font-weight: bold; }
+  .log-profit { color: var(--green); }
+  .log-loss { color: var(--red); }
+  .log-info { color: var(--blue); }
+  .log-warn { color: var(--gold); }
+  .log-block { color: #666; text-decoration: line-through; }
+
+  .alert-box {
+    background: rgba(255,170,0,0.1);
+    border: 1px solid var(--gold);
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 11px;
+    color: var(--gold);
+    margin-top: 12px;
+  }
+
+  .mode-tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 16px;
+    background: var(--bg-card);
+    padding: 4px;
+    border-radius: 10px;
+  }
+
+  .mode-tab {
+    padding: 8px 14px;
+    background: transparent;
+    border: none;
+    color: var(--text-dim);
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 600;
+    border-radius: 7px;
+    transition: all 0.3s;
+    font-family: inherit;
+  }
+
+  .mode-tab.active { background: var(--accent); color: white; }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg-primary); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-content">
+      <div class="title-section">
+        <h1>🔱 FIRST MINUTE SNIPER v5.0</h1>
+        <div class="subtitle">TRAILING STOP · BREAK-EVEN · BUY PRESSURE SCORE</div>
+      </div>
+      <div class="status-pill">
+        <div class="status-dot" id="statusDot"></div>
+        <span id="statusText" style="font-size:12px; font-weight:600;">⚫ OFFLINE</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-label">Balance</div>
+      <div class="stat-value gold" id="balance">1.0000</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Win Rate</div>
+      <div class="stat-value" style="color:var(--blue)" id="winRate">—</div>
+      <div class="stat-label" id="wlCount">0W / 0L</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">P/L Neto</div>
+      <div class="stat-value green" id="pnl">+0.0000</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Fees Pagadas</div>
+      <div class="stat-value red" id="totalFees">-0.0000</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Snipes / Bloq</div>
+      <div class="stat-value purple" id="snipeStats">0 / 0</div>
+    </div>
+  </div>
+
+  <!-- MAIN GRID -->
+  <div class="main-grid">
+    
+    <!-- CONFIG -->
+    <div class="card">
+      <div class="card-title">⚙️ CONFIGURACIÓN</div>
+      
+      <div class="form-group">
+        <label>🔑 API Key (vacío = paper trading)</label>
+        <input type="password" id="apiKey" placeholder="PumpPortal API Key">
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>💰 SOL por trade</label>
+          <input type="number" id="tradeAmount" value="0.05" step="0.01" min="0.01">
+        </div>
+        <div class="form-group">
+          <label>📊 Slippage %</label>
+          <input type="number" id="slippage" value="15" min="1" max="50">
+        </div>
+        <div class="form-group">
+          <label>⚡ Priority Fee (SOL)</label>
+          <input type="number" id="priorityFee" value="0.005" step="0.001" min="0.001" max="0.1" title="Fee de prioridad para la tx — sube esto si las órdenes fallan">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>⏱️ Cooldown snipe (seg)</label>
+          <input type="number" id="cooldown" value="8" min="3" max="30" title="Tiempo mínimo ENTRE diferentes tokens">
+        </div>
+        <div class="form-group">
+          <label>🔒 Bloqueo token (seg)</label>
+          <input type="number" id="tokenLock" value="120" min="30" max="600" title="No volver a tradear el mismo token por X segundos">
+        </div>
+      </div>
+
+      <div class="mode-tabs">
+        <button class="mode-tab active" onclick="setMode('sniper')">🔱 SNIPER</button>
+        <button class="mode-tab" onclick="setMode('safe')">🛡️ SAFE</button>
+        <button class="mode-tab" onclick="setMode('aggressive')">⚠️ AGGR (test)</button>
+      </div>
+
+      <div id="sniperConfig">
+        <div class="form-row">
+          <div class="form-group">
+            <label>🐋 Whale mín (SOL)</label>
+            <input type="number" id="whaleMin" value="0.15" step="0.05">
+          </div>
+          <div class="form-group">
+            <label>⏰ Edad máx (seg)</label>
+            <input type="number" id="maxAge" value="15" min="3" max="60">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>✅ TP %</label>
+            <input type="number" id="takeProfit" value="10" min="1" max="50">
+          </div>
+          <div class="form-group">
+            <label>❌ SL %</label>
+            <input type="number" id="stopLoss" value="3" min="1" max="15">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>🎯 Score mín</label>
+            <input type="number" id="minScore" value="80" min="60" max="95">
+          </div>
+          <div class="form-group">
+            <label>📉 Máx posiciones</label>
+            <input type="number" id="maxPositions" value="2" min="1" max="5">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label title="% ganancia para activar trailing stop">🎚️ Trailing activa %</label>
+            <input type="number" id="trailingActivate" value="4" min="1" max="30" step="0.5">
+          </div>
+          <div class="form-group">
+            <label title="% caída desde el pico para cerrar">📉 Trailing dist %</label>
+            <input type="number" id="trailingDistance" value="2" min="0.5" max="15" step="0.5">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label title="Al subir X%, SL se mueve a entrada">⚖️ Break-even en %</label>
+            <input type="number" id="breakEvenAt" value="3" min="0" max="15" step="0.5">
+          </div>
+          <div class="form-group">
+            <label title="Segundos máximos en posición">⏱️ Max hold (seg)</label>
+            <input type="number" id="maxHold" value="60" min="10" max="300">
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-group">
+        <button class="btn btn-primary" onclick="applyConfig()">✅ APLICAR</button>
+        <button class="btn btn-success" onclick="connectWS()">🔌 CONECTAR</button>
+        <button class="btn btn-danger" onclick="disconnectWS()">⏹️ STOP</button>
+      </div>
+
+      <div id="tradeMode" style="margin-top: 10px; font-size: 11px; text-align: center; color: var(--text-dim);">
+        📝 PAPER TRADING
+      </div>
+    </div>
+
+    <!-- LIVE TOKENS -->
+    <div class="card">
+      <div class="card-title">
+        🟣 TOKENS EN VIVO
+        <span style="font-size:10px; color:var(--text-dim);" id="tokenCount">0 tokens</span>
+      </div>
+      <div class="token-grid" id="tokenGrid">
+        <div style="color:var(--text-dim); grid-column:1/-1; text-align:center; padding:30px;">
+          🔌 Conecta para ver tokens nuevos
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- POSITIONS -->
+  <div class="card" style="margin-bottom:20px;">
+    <div class="card-title">
+      🎯 POSICIONES ACTIVAS
+      <span style="font-size:10px; color:var(--text-dim);" id="posCount">0/2</span>
+    </div>
+    <div style="overflow-x:auto;">
+      <table class="positions-table">
+        <thead>
+          <tr><th>Token</th><th>Edad entrada</th><th>Entrada</th><th>TP</th><th>SL</th><th>Ahora</th><th>Pico</th><th>P/L</th><th>Hold</th><th></th></tr>
+        </thead>
+        <tbody id="positionsBody">
+          <tr><td colspan="9" style="text-align:center; color:var(--text-dim); padding:30px;">Sin posiciones activas</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- LOG -->
+  <div class="card">
+    <div class="card-title">
+      📋 LOG
+      <button class="btn btn-secondary" onclick="document.getElementById('logContainer').innerHTML=''" style="padding:4px 10px; font-size:10px;">LIMPIAR</button>
+    </div>
+    <div class="log-container" id="logContainer">
+      <div class="log-info">🔱 FIRST MINUTE SNIPER v2.0 - SISTEMA ANTI-DUPLICADO ACTIVO</div>
+      <div class="log-info">🛡️ Cooldown: 8s | Bloqueo token: 120s | Máx posiciones: 2</div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ============================================
+// FIRST MINUTE SNIPER v2.0 - PRODUCTION READY
+// ============================================
+
+const WS_URL = 'wss://pumpportal.fun/api/data';
+
+// Estado global CON protecciones
+const state = {
+  ws: null,
+  connected: false,
+  mode: 'sniper',
+  balance: 1.0,
+  initialBalance: 1.0,
+  positions: {},
+  wins: 0,
+  losses: 0,
+  snipeCount: 0,
+  blockedCount: 0,
+  totalFeesPaid: 0,       // acumulador de fees reales pagadas
+  tokens: new Map(),
+  
+  // PROTECCIONES ANTI-DUPLICADO
+  lastSnipeTime: 0,                // Timestamp del último snipe
+  snipeCooldown: 8000,            // 8 segundos entre diferentes tokens
+  tokenLocks: new Map(),          // Token -> timestamp de bloqueo
+  tokenLockDuration: 120000,      // 120 segundos sin volver a tradear
+  pendingSnipes: new Set(),       // Snipes en proceso
+  positionsBySymbol: new Set(),   // Símbolos ya en posición
+};
+
+let config = {
+  tradeAmount: 0.05,
+  slippage: 15,
+  priorityFee: 0.005,
+  whaleMin: 0.15,
+  maxAge: 15,
+  takeProfit: 10,
+  stopLoss: 3,
+  minScore: 80,
+  maxPositions: 2,
+  cooldownSec: 8,
+  tokenLockSec: 120,
+  trailingActivate: 4,   // % ganancia para activar trailing
+  trailingDistance: 2,   // % caída desde pico para cerrar
+  breakEvenAt: 3,        // % ganancia para mover SL a entrada
+  maxHold: 60,           // segundos máximos en posición
+};
+
+// ============ PROTECCIONES ============
+
+function canSnipeToken(mint, symbol) {
+  const now = Date.now();
+  
+  // 1. ¿Token bloqueado?
+  const lockTime = state.tokenLocks.get(mint);
+  if (lockTime && (now - lockTime) < state.tokenLockDuration) {
+    return { ok: false, reason: '🔒 Token bloqueado' };
+  }
+  
+  // 2. ¿Mismo símbolo en posición?
+  if (state.positionsBySymbol.has(symbol?.toUpperCase())) {
+    return { ok: false, reason: '📌 Ya en posición' };
+  }
+  
+  // 3. ¿Cooldown global?
+  if (now - state.lastSnipeTime < state.snipeCooldown) {
+    return { ok: false, reason: '⏱️ Cooldown global' };
+  }
+  
+  // 4. ¿Máx posiciones?
+  if (Object.keys(state.positions).length >= config.maxPositions) {
+    return { ok: false, reason: '📊 Máx posiciones' };
+  }
+  
+  // 5. ¿Snipe pendiente?
+  if (state.pendingSnipes.has(mint)) {
+    return { ok: false, reason: '⏳ Pendiente' };
+  }
+  
+  return { ok: true };
+}
+
+function lockToken(mint) {
+  state.tokenLocks.set(mint, Date.now());
+  state.blockedCount++;
+  
+  // Limpiar locks viejos
+  const now = Date.now();
+  for (const [key, time] of state.tokenLocks) {
+    if (now - time > state.tokenLockDuration * 2) {
+      state.tokenLocks.delete(key);
+    }
+  }
+}
+
+// ============ SCORING ============
+
+function calculateScore(token, whaleSol) {
+  let score = 0;
+  const ageSec = (Date.now() - token.firstSeen) / 1000;
+  
+  // Edad (más peso a tokens hiper-nuevos)
+  if (ageSec <= 3) score += 35;
+  else if (ageSec <= 5) score += 28;
+  else if (ageSec <= 8) score += 20;
+  else if (ageSec <= 12) score += 12;
+  else if (ageSec <= 15) score += 5;
+  
+  // Whale size
+  const ratio = whaleSol / config.whaleMin;
+  if (ratio >= 0.8 && ratio <= 1.5) score += 20;
+  else if (ratio > 1.5 && ratio <= 3) score += 25; // whales más grandes = mejor señal
+  else if (ratio > 3) score += 12; // muy grande = posible manipulación
+  
+  // Momentum: trades recientes
+  const recentTrades = token.trades.filter(t => Date.now() - t.time < 3000).length;
+  if (recentTrades >= 4) score += 15;
+  else if (recentTrades >= 2) score += 10;
+  else if (recentTrades >= 1) score += 5;
+  
+  // BUY PRESSURE: ratio compras vs ventas en últimas 10 operaciones
+  const last10 = token.trades.slice(-10);
+  if (last10.length >= 3) {
+    const buys = last10.filter(t => t.isBuy).length;
+    const buyRatio = buys / last10.length;
+    if (buyRatio >= 0.85) score += 20;       // casi todo buys = muy alcista
+    else if (buyRatio >= 0.7) score += 14;
+    else if (buyRatio >= 0.5) score += 7;
+    else score -= 5;                          // mayoría sells = señal negativa
+  }
+  
+  // MCap razonable
+  if (token.mcapSOL > 0.1 && token.mcapSOL < 5) score += 10;
+  else if (token.mcapSOL >= 5 && token.mcapSOL < 20) score += 5;
+  
+  // Penalizar mercado saturado
+  if (state.snipeCount - (state.snipeCountAtLastCheck || 0) > 3) score -= 10;
+  
+  return Math.min(100, Math.max(0, score));
+}
+
+// ============ SNIPE EXECUTION ============
+
+function executeSnipe(token, whaleSol, score) {
+  // Guard: verificar que el lock fue aplicado (por si se llama desde otro path)
+  if (!state.pendingSnipes.has(token.mint) && !state.tokenLocks.has(token.mint)) {
+    log(`🚫 ${token.symbol}: sin lock previo, abortando`, 'log-block');
+    return false;
+  }
+  
+  const now = Date.now();
+  const ageSec = ((now - token.firstSeen) / 1000).toFixed(1);
+  
+  // Tamaño fijo = tradeAmount completo (no reducido por score)
+  const tradeSize = config.tradeAmount;
+  const entryPrice = token.price;
+  const tpPrice = entryPrice * (1 + config.takeProfit / 100);
+  const slPrice = entryPrice * (1 - config.stopLoss / 100);
+  
+  // Crear posición
+  const position = {
+    mint: token.mint,
+    symbol: token.symbol,
+    entryPrice,
+    tpPrice,
+    slPrice,
+    currentPrice: entryPrice,
+    tradeSize,
+    quantity: tradeSize / entryPrice,
+    openTime: now,
+    score,
+    ageSec,
+    whaleSol,
+    peakPrice: entryPrice,        // para trailing stop
+    trailingActive: false,        // trailing stop activado
+    breakEvenDone: false,         // SL ya movido a break-even
+    // PROTECCIÓN: ignorar TP/SL los primeros 2s para no cerrarse en el mismo tick del whale
+    evaluateAfter: now + 2000,
+  };
+  
+  state.positions[token.mint] = position;
+  state.positionsBySymbol.add(token.symbol?.toUpperCase());
+  state.snipeCount++;
+  state.snipeCountAtLastCheck = state.snipeCount;
+  
+  // Limpiar pendiente después de 500ms
+  setTimeout(() => state.pendingSnipes.delete(token.mint), 500);
+  
+  const apiKey = document.getElementById('apiKey').value.trim();
+  
+  if (apiKey) {
+    log(`📤 ENVIANDO orden REAL: ${token.symbol} | ${tradeSize.toFixed(3)} SOL | Score: ${score}% | Edad: ${ageSec}s`, 'log-snipe');
+    executeRealTrade(token.mint, tradeSize, 'buy').then(result => {
+      if (!result.success) {
+        log(`❌ FALLÓ orden real: ${token.symbol} - ${result.error}`, 'log-loss');
+        closePosition(token.mint, 'FAILED');
+      } else {
+        log(`✅ ORDEN REAL ejecutada: ${token.symbol} | TX: ${result.signature?.slice(0,12)}...`, 'log-snipe');
+      }
+    });
+  } else {
+    // Descontar fee de entrada inmediatamente del balance (priority fee + 1% pump)
+    const entryFee = config.priorityFee + tradeSize * 0.01;
+    state.balance -= entryFee;
+    const feeBreakdown = `PriorityFee:${config.priorityFee.toFixed(4)} + PumpFee:${(tradeSize*0.01).toFixed(4)}`;
+    log(`🔱 SNIPE PAPER: ${token.symbol} | ${tradeSize.toFixed(3)} SOL | Score: ${score}% | Edad: ${ageSec}s | TP:${config.takeProfit}% SL:${config.stopLoss}% | Fee entrada: -${entryFee.toFixed(4)} SOL`, 'log-snipe');
+  }
+  
+  updateAll();
+  return true;
+}
+
+// ============ POSITION MANAGEMENT ============
+
+function checkPositions() {
+  const now = Date.now();
+  
+  for (const [mint, pos] of Object.entries(state.positions)) {
+    // PROTECCIÓN ANTI-CIERRE INMEDIATO: no evaluar TP/SL hasta 2s después de abrir
+    // Esto evita que el mismo mensaje whale que abre la posición también la cierre
+    if (now < pos.evaluateAfter) continue;
+
+    // Timeout configurable
+    if (now - pos.openTime > config.maxHold * 1000) {
+      closePosition(mint, 'TIMEOUT');
+      continue;
+    }
+    
+    const token = state.tokens.get(mint);
+    if (token && token.price > 0) {
+      pos.currentPrice = token.price;
+    }
+    
+    const price = pos.currentPrice;
+    const gainPct = ((price - pos.entryPrice) / pos.entryPrice) * 100;
+    
+    // Actualizar pico
+    if (price > pos.peakPrice) pos.peakPrice = price;
+    
+    // Break-even: mover SL a entrada cuando sube breakEvenAt%
+    if (!pos.breakEvenDone && gainPct >= config.breakEvenAt) {
+      const beSL = pos.entryPrice; // SL = entrada exacta
+      if (beSL > pos.slPrice) {
+        pos.slPrice = beSL;
+        pos.breakEvenDone = true;
+        log(`⚖️ ${pos.symbol}: Break-even activado (SL → entrada)`, 'log-warn');
+      }
+    }
+    
+    // Trailing stop: activar cuando supera trailingActivate%
+    const peakGainPct = ((pos.peakPrice - pos.entryPrice) / pos.entryPrice) * 100;
+    if (!pos.trailingActive && peakGainPct >= config.trailingActivate) {
+      pos.trailingActive = true;
+      log(`🎚️ ${pos.symbol}: Trailing ACTIVO (pico +${peakGainPct.toFixed(1)}%)`, 'log-warn');
+    }
+    
+    if (pos.trailingActive) {
+      // SL dinámico = pico - trailingDistance%
+      const trailingSL = pos.peakPrice * (1 - config.trailingDistance / 100);
+      if (trailingSL > pos.slPrice) {
+        pos.slPrice = trailingSL; // solo sube, nunca baja
+      }
+    }
+    
+    // TP fijo
+    if (price >= pos.tpPrice) {
+      closePosition(mint, 'TP');
+    // SL (fijo, break-even, o trailing)
+    } else if (price <= pos.slPrice) {
+      closePosition(mint, pos.trailingActive ? 'TRAIL' : (pos.breakEvenDone ? 'BE' : 'SL'));
+    }
+  }
+}
+
+function closePosition(mint, reason) {
+  const pos = state.positions[mint];
+  if (!pos) return;
+  
+  const exitPrice = pos.currentPrice || pos.entryPrice;
+  const grossPnl = (exitPrice - pos.entryPrice) * pos.quantity;
+  
+  // COMISIONES REALES COMPLETAS:
+  // - Pump.fun fee: 1% compra + 1% venta = 2% del tradeSize
+  // - Priority fee: se paga en CADA tx (compra Y venta)
+  // - Fee de red Solana: ~0.000005 SOL por tx (despreciable pero lo incluimos)
+  const pumpFee    = pos.tradeSize * 0.02;          // 1% entrada + 1% salida
+  const priorityFees = config.priorityFee * 2;       // compra + venta
+  const networkFees  = 0.00001;                       // 2 txs × ~0.000005 SOL
+  const totalFees  = pumpFee + priorityFees + networkFees;
+  state.totalFeesPaid += totalFees;
+  const netPnl     = grossPnl - totalFees;
+  
+  // Actualizar balance
+  state.balance += netPnl;
+  
+  if (netPnl > 0) state.wins++;
+  else state.losses++;
+  
+  const holdTime = ((Date.now() - pos.openTime) / 1000).toFixed(0);
+  const emoji = reason === 'TP' ? '✅' : reason === 'TRAIL' ? '🎚️' : reason === 'BE' ? '⚖️' : reason === 'SL' ? '❌' : '⏰';
+  const logClass = netPnl > 0 ? 'log-profit' : 'log-loss';
+  
+  log(`${emoji} [${reason}] ${pos.symbol} | Bruto: ${grossPnl >= 0 ? '+' : ''}${grossPnl.toFixed(4)} | Fees: -${totalFees.toFixed(4)} | Neto: ${netPnl >= 0 ? '+' : ''}${netPnl.toFixed(4)} SOL | Hold: ${holdTime}s`, logClass);
+  
+  // Limpiar
+  state.positionsBySymbol.delete(pos.symbol?.toUpperCase());
+  delete state.positions[mint];
+  
+  // Si fue SL o TIMEOUT, extender bloqueo del token
+  if (reason === 'SL' || reason === 'TIMEOUT') {
+    state.tokenLocks.set(mint, Date.now() + 60000); // +1 min extra
+  }
+  
+  updateAll();
+}
+
+// ============ WEBSOCKET ============
+
+function connectWS() {
+  if (state.ws?.readyState === WebSocket.OPEN) {
+    log('⚠️ Ya conectado', 'log-warn');
+    return;
+  }
+  
+  readConfig();
+  
+  log('🔄 Conectando a PumpPortal...', 'log-info');
+  
+  try {
+    state.ws = new WebSocket(WS_URL);
+    
+    state.ws.onopen = () => {
+      state.connected = true;
+      updateStatus(true);
+      // Suscribir a nuevos tokens
+      state.ws.send(JSON.stringify({ method: 'subscribeNewToken' }));
+      log('✅ Conectado! Escaneando tokens nuevos...', 'log-info');
+      log(`🛡️ Protecciones: Cooldown ${config.cooldownSec}s | Lock token ${config.tokenLockSec}s | Máx ${config.maxPositions} posiciones`, 'log-info');
+      
+      // Re-suscribir a tokens que ya estamos trackeando (por si reconectó)
+      const activeMints = [...state.tokens.keys()];
+      if (activeMints.length > 0) {
+        state.ws.send(JSON.stringify({ method: 'subscribeTokenTrade', keys: activeMints }));
+        log(`🔄 Re-suscrito a ${activeMints.length} tokens activos`, 'log-info');
+      }
+      
+      updateTradeMode();
+    };
+    
+    state.ws.onmessage = (event) => {
+      try {
+        handleMessage(JSON.parse(event.data));
+      } catch (e) {
+        console.error('Parse error:', e);
+      }
+    };
+    
+    state.ws.onclose = () => {
+      state.connected = false;
+      updateStatus(false);
+      log('⚠️ Desconectado. Reconectando en 5s...', 'log-warn');
+      setTimeout(connectWS, 5000);
+    };
+    
+    state.ws.onerror = () => log('❌ Error WS', 'log-loss');
+    
+  } catch (e) {
+    log('❌ Error: ' + e.message, 'log-loss');
+  }
+}
+
+function disconnectWS() {
+  if (state.ws) {
+    state.ws.onclose = null; // Evitar reconexión
+    state.ws.close();
+    state.ws = null;
+  }
+  state.connected = false;
+  updateStatus(false);
+  log('⏹️ Desconectado', 'log-info');
+}
+
+function handleMessage(data) {
+  if (!data?.mint) return;
+  
+  const mint = data.mint;
+  
+  if (data.txType === 'create') {
+    handleNewToken(data);
+    return;
+  }
+  
+  if (data.txType === 'buy' || data.txType === 'sell') {
+    handleTrade(data);
+  }
+}
+
+function handleNewToken(data) {
+  const mint = data.mint;
+  if (state.tokens.has(mint)) return;
+  
+  const token = {
+    mint,
+    symbol: data.symbol || mint.slice(0, 6),
+    name: data.name || 'Unknown',
+    price: (parseFloat(data.vSolInBondingCurve) || 0) / (parseFloat(data.vTokensInBondingCurve) || 1),
+    mcapSOL: parseFloat(data.marketCapSol || 0),
+    trades: [],
+    firstSeen: Date.now(),
+  };
+  
+  state.tokens.set(mint, token);
+  
+  if (state.ws?.readyState === WebSocket.OPEN) {
+    state.ws.send(JSON.stringify({ method: 'subscribeTokenTrade', keys: [mint] }));
+  }
+  
+  // Limpiar tokens viejos
+  const now = Date.now();
+  for (const [key, tk] of state.tokens) {
+    if (now - tk.firstSeen > 180000) state.tokens.delete(key); // 3 min
+  }
+  
+  updateTokenGrid();
+}
+
+function handleTrade(data) {
+  const mint = data.mint;
+  let token = state.tokens.get(mint);
+  
+  if (!token) {
+    handleNewToken(data);
+    token = state.tokens.get(mint);
+    if (!token) return;
+  }
+  
+  const solAmount = parseFloat(data.solAmount || 0);
+  const tokenAmount = parseFloat(data.tokenAmount || 1);
+  const isBuy = data.txType === 'buy';
+
+  // PRECIO REAL: bonding curve reserves, NO ratio del trade individual
+  // solAmount/tokenAmount = precio de ESE trade específico (muy volátil)
+  // vSol/vTokens = precio actual del mercado (estable y correcto)
+  const vSol = parseFloat(data.vSolInBondingCurve || 0);
+  const vTokens = parseFloat(data.vTokensInBondingCurve || 0);
+  let price = token.price;
+  if (vSol > 0 && vTokens > 0) {
+    price = vSol / vTokens;
+    token.price = price;
+  } else if (solAmount > 0 && tokenAmount > 0) {
+    const tradePrice = solAmount / tokenAmount;
+    // Fallback: solo aceptar si está dentro de rango razonable
+    if (token.price === 0 || (tradePrice > token.price * 0.1 && tradePrice < token.price * 10)) {
+      price = tradePrice;
+      token.price = price;
+    }
+  }
+  token.mcapSOL = parseFloat(data.marketCapSol || token.mcapSOL || 0);
+  
+  token.trades.push({ time: Date.now(), sol: solAmount, isBuy, price });
+  if (token.trades.length > 50) token.trades.shift();
+  
+  // Actualizar posición — pero NO durante la ventana de protección post-apertura
+  // (evita que el mismo whale que abrió también cierre inmediatamente)
+  if (state.positions[mint]) {
+    const pos = state.positions[mint];
+    if (Date.now() >= pos.evaluateAfter) {
+      pos.currentPrice = price;
+    }
+  }
+  
+  // Evaluar snipe SOLO si es buy y modo sniper
+  if (isBuy && state.mode === 'sniper' && solAmount >= config.whaleMin) {
+    const ageSec = (Date.now() - token.firstSeen) / 1000;
+    
+    if (ageSec <= config.maxAge) {
+      const score = calculateScore(token, solAmount);
+      
+      if (score >= config.minScore) {
+        const canSnipe = canSnipeToken(mint, token.symbol);
+        
+        if (canSnipe.ok) {
+          // Lockear ANTES de executeSnipe para evitar race condition entre eventos WS
+          state.pendingSnipes.add(mint);
+          state.lastSnipeTime = Date.now();
+          lockToken(mint);
+          log(`🎯 ${token.symbol}: Score ${score}% | Whale ${solAmount.toFixed(2)} SOL | Edad ${ageSec.toFixed(0)}s → SNIPE!`, 'log-snipe');
+          executeSnipe(token, solAmount, score);
+        } else {
+          // Solo loguear una vez por token
+          if (!state.tokenLocks.has(mint) || Date.now() - state.tokenLocks.get(mint) < 2000) {
+            log(`🚫 ${token.symbol}: ${canSnipe.reason} (Score: ${score}%)`, 'log-block');
+          }
+        }
+      }
+    }
+  }
+  
+  // Actualizar UI cada ~500ms
+  if (!handleTrade._lastUpdate || Date.now() - handleTrade._lastUpdate > 500) {
+    handleTrade._lastUpdate = Date.now();
+    updateAll();
+  }
+}
+
+// ============ UI UPDATES ============
+
+function updateStatus(connected) {
+  const dot = document.getElementById('statusDot');
+  const text = document.getElementById('statusText');
+  
+  if (connected) {
+    dot.classList.add('connected');
+    text.textContent = '🟢 LIVE';
+    text.style.color = '#00ff88';
+  } else {
+    dot.classList.remove('connected');
+    text.textContent = '⚫ OFFLINE';
+    text.style.color = '#8899bb';
+  }
+}
+
+function updateAll() {
+  updateStats();
+  updatePositions();
+  updateTokenGrid();
+  document.getElementById('tokenCount').textContent = `${state.tokens.size} tokens`;
+  document.getElementById('posCount').textContent = `${Object.keys(state.positions).length}/${config.maxPositions}`;
+  document.getElementById('snipeStats').textContent = `${state.snipeCount} / ${state.blockedCount}`;
+}
+
+function updateStats() {
+  document.getElementById('balance').textContent = state.balance.toFixed(4);
+  
+  const total = state.wins + state.losses;
+  document.getElementById('winRate').textContent = total > 0 ? ((state.wins / total) * 100).toFixed(0) + '%' : '—';
+  document.getElementById('wlCount').textContent = `${state.wins}W / ${state.losses}L`;
+  
+  const pnl = state.balance - state.initialBalance;
+  const pnlEl = document.getElementById('pnl');
+  pnlEl.textContent = (pnl >= 0 ? '+' : '') + pnl.toFixed(4);
+  pnlEl.className = 'stat-value ' + (pnl >= 0 ? 'green' : 'red');
+  
+  // Mostrar fees totales si el elemento existe
+  const feesEl = document.getElementById('totalFees');
+  if (feesEl) feesEl.textContent = '-' + state.totalFeesPaid.toFixed(4);
+}
+
+function updatePositions() {
+  const tbody = document.getElementById('positionsBody');
+  const positions = Object.entries(state.positions);
+  
+  if (positions.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="9" style="text-align:center; color:var(--text-dim); padding:30px;">Sin posiciones activas</td></tr>';
+    return;
+  }
+  
+  tbody.innerHTML = positions.map(([mint, pos]) => {
+    const pnl = (pos.currentPrice - pos.entryPrice) * pos.quantity;
+    const fees = pos.tradeSize * 0.02;
+    const netPnl = pnl - fees;
+    const holdTime = ((Date.now() - pos.openTime) / 1000).toFixed(0);
+    const pnlClass = netPnl >= 0 ? 'green' : 'red';
+    const slColor = pos.trailingActive ? 'var(--purple)' : pos.breakEvenDone ? 'var(--gold)' : 'var(--red)';
+    const slLabel = pos.trailingActive ? '🎚️' : pos.breakEvenDone ? '⚖️' : '';
+    const peakPct = (((pos.peakPrice - pos.entryPrice) / pos.entryPrice) * 100).toFixed(1);
+    
+    return `
+      <tr>
+        <td><strong>${pos.symbol}</strong></td>
+        <td>${pos.ageSec}s</td>
+        <td>${pos.entryPrice.toFixed(8)}</td>
+        <td style="color:var(--green)">${pos.tpPrice.toFixed(8)}</td>
+        <td style="color:${slColor}">${slLabel}${pos.slPrice.toFixed(8)}</td>
+        <td>${pos.currentPrice.toFixed(8)}</td>
+        <td style="color:var(--purple)">+${peakPct}%</td>
+        <td class="${pnlClass}">${netPnl >= 0 ? '+' : ''}${netPnl.toFixed(4)}</td>
+        <td>${holdTime}s</td>
+        <td><button onclick="closePosition('${mint}','MANUAL')" style="background:var(--red);color:white;border:none;padding:4px 8px;border-radius:4px;cursor:pointer;font-size:10px;">X</button></td>
+      </tr>
+    `;
+  }).join('');
+}
+
+function updateTokenGrid() {
+  const grid = document.getElementById('tokenGrid');
+  const tokens = Array.from(state.tokens.values())
+    .sort((a, b) => b.firstSeen - a.firstSeen)
+    .slice(0, 18);
+  
+  if (tokens.length === 0) {
+    grid.innerHTML = '<div style="color:var(--text-dim); grid-column:1/-1; text-align:center; padding:30px;">Esperando tokens...</div>';
+    return;
+  }
+  
+  grid.innerHTML = tokens.map(token => {
+    const ageSec = ((Date.now() - token.firstSeen) / 1000).toFixed(0);
+    const inPosition = token.mint in state.positions;
+    const isLocked = state.tokenLocks.has(token.mint) && 
+                     (Date.now() - state.tokenLocks.get(token.mint)) < state.tokenLockDuration;
+    
+    let cardClass = 'token-card';
+    if (inPosition) cardClass += ' active';
+    else if (isLocked) cardClass += ' blocked';
+    
+    return `
+      <div class="${cardClass}">
+        <div class="token-symbol" style="color:${inPosition ? 'var(--accent)' : 'var(--gold)'}">
+          ${token.symbol} ${inPosition ? '🔱' : isLocked ? '🔒' : ''}
+        </div>
+        <div class="token-age" style="color:${ageSec <= config.maxAge ? 'var(--accent)' : 'var(--text-dim)'}">
+          ⏱ ${ageSec}s
+        </div>
+        <div style="font-size:10px; color:var(--text-dim); margin-top:2px;">
+          💎 ${token.price.toFixed(6)} | 📊 ${token.trades.length}
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function updateTradeMode() {
+  const el = document.getElementById('tradeMode');
+  const hasKey = document.getElementById('apiKey').value.trim();
+  el.textContent = hasKey ? '🔴 REAL TRADING' : '📝 PAPER TRADING';
+  el.style.color = hasKey ? '#ff3366' : '#8899bb';
+}
+
+function log(msg, className = 'log-info') {
+  const container = document.getElementById('logContainer');
+  const div = document.createElement('div');
+  div.className = className;
+  div.textContent = `[${new Date().toLocaleTimeString()}] ${msg}`;
+  container.insertBefore(div, container.firstChild);
+  while (container.children.length > 300) container.removeChild(container.lastChild);
+}
+
+// ============ CONFIG ============
+
+function readConfig() {
+  config = {
+    tradeAmount: parseFloat(document.getElementById('tradeAmount').value) || 0.05,
+    slippage: parseInt(document.getElementById('slippage').value) || 15,
+    priorityFee: parseFloat(document.getElementById('priorityFee').value) || 0.005,
+    whaleMin: parseFloat(document.getElementById('whaleMin').value) || 0.15,
+    maxAge: parseInt(document.getElementById('maxAge').value) || 15,
+    takeProfit: parseInt(document.getElementById('takeProfit').value) || 10,
+    stopLoss: parseInt(document.getElementById('stopLoss').value) || 3,
+    minScore: parseInt(document.getElementById('minScore').value) || 80,
+    maxPositions: parseInt(document.getElementById('maxPositions').value) || 2,
+    cooldownSec: parseInt(document.getElementById('cooldown').value) || 8,
+    tokenLockSec: parseInt(document.getElementById('tokenLock').value) || 120,
+    trailingActivate: parseFloat(document.getElementById('trailingActivate').value) || 4,
+    trailingDistance: parseFloat(document.getElementById('trailingDistance').value) || 2,
+    breakEvenAt: parseFloat(document.getElementById('breakEvenAt').value) || 3,
+    maxHold: parseInt(document.getElementById('maxHold').value) || 60,
+  };
+  
+  state.snipeCooldown = config.cooldownSec * 1000;
+  state.tokenLockDuration = config.tokenLockSec * 1000;
+}
+
+function applyConfig() {
+  readConfig();
+  log('✅ Config aplicada', 'log-info');
+  
+  if (Object.keys(state.positions).length === 0) {
+    const bal = parseFloat(prompt('Balance inicial (SOL):', state.balance));
+    if (bal && !isNaN(bal) && bal > 0) {
+      state.balance = bal;
+      state.initialBalance = bal;
+    }
+  }
+  
+  updateAll();
+}
+
+function setMode(mode) {
+  state.mode = mode;
+  document.querySelectorAll('.mode-tab').forEach(t => t.classList.remove('active'));
+  const idx = { sniper: 0, safe: 1, aggressive: 2 }[mode] || 0;
+  document.querySelectorAll('.mode-tab')[idx]?.classList.add('active');
+  
+  // Ajustar config según modo
+  const presets = {
+    sniper:     { whaleMin: 0.15, maxAge: 15, tp: 10, sl: 3, minScore: 80, cooldown: 8,  lock: 120, trailAct: 4,  trailDist: 2, be: 3,  maxHold: 60  },
+    safe:       { whaleMin: 0.25, maxAge: 10, tp: 8,  sl: 2, minScore: 85, cooldown: 15, lock: 300, trailAct: 3,  trailDist: 1, be: 2,  maxHold: 45  },
+    aggressive: { whaleMin: 0.10, maxAge: 25, tp: 15, sl: 4, minScore: 70, cooldown: 4,  lock: 60,  trailAct: 6,  trailDist: 3, be: 4,  maxHold: 90  },
+  };
+  
+  const p = presets[mode];
+  document.getElementById('whaleMin').value = p.whaleMin;
+  document.getElementById('maxAge').value = p.maxAge;
+  document.getElementById('takeProfit').value = p.tp;
+  document.getElementById('stopLoss').value = p.sl;
+  document.getElementById('minScore').value = p.minScore;
+  document.getElementById('cooldown').value = p.cooldown;
+  document.getElementById('tokenLock').value = p.lock;
+  document.getElementById('trailingActivate').value = p.trailAct;
+  document.getElementById('trailingDistance').value = p.trailDist;
+  document.getElementById('breakEvenAt').value = p.be;
+  document.getElementById('maxHold').value = p.maxHold;
+  
+  applyConfig();
+  log(`🎯 Modo: ${mode.toUpperCase()}`, 'log-info');
+}
+
+// ============ REAL TRADING ============
+
+async function executeRealTrade(mint, amount, action) {
+  const apiKey = document.getElementById('apiKey').value.trim();
+  try {
+    const res = await fetch(`https://pumpportal.fun/api/trade?api-key=${apiKey}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        action, mint, amount,
+        denominatedInSol: true,
+        slippage: config.slippage,
+        priorityFee: config.priorityFee,
+        pool: 'auto',
+      }),
+    });
+    // Leer raw text primero para diagnóstico completo
+    const rawText = await res.text();
+    let data = {};
+    try { data = JSON.parse(rawText); } catch(_) {}
+    
+    if (data.signature) {
+      return { success: true, signature: data.signature };
+    }
+    // Extraer mensaje de error real
+    const errMsg = data.error || data.message || data.msg
+      || `HTTP ${res.status}: ${rawText.slice(0, 120)}`;
+    return { success: false, error: errMsg };
+  } catch (e) {
+    return { success: false, error: e.message };
+  }
+}
+
+// ============ MAIN LOOP ============
+
+setInterval(() => {
+  checkPositions();
+  updateAll();
+}, 500);
+
+document.getElementById('apiKey').addEventListener('input', updateTradeMode);
+applyConfig();
+updateAll();
+log('🔱 FIRST MINUTE SNIPER v5.0 LISTO', 'log-info');
+log('💸 Comisiones REALES: PumpFee 2% + Priority Fee (×2) + Red Solana', 'log-info');
+log('📈 Precio desde bonding curve (vSol/vTokens) — no ratio de trade', 'log-info');
+log('🔄 WS: re-suscripción automática en reconexión', 'log-info');
+log('🔒 Fix: ventana 2s post-apertura evita cierre instantáneo', 'log-info');
+</script>
+</body>
+</html>
